@@ -1,5 +1,5 @@
 import { db, configured } from "./firebase.js";
-import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const productsEl=document.querySelector("#products"), offersEl=document.querySelector("#offers");
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function card(p){return `<article class="item"><h3>${esc(p.name||"মোবাইল ফোন")}</h3><p>${esc(p.description||"বিস্তারিত জানতে যোগাযোগ করুন")}</p><p class="price">৳ ${Number(p.price||0).toLocaleString("en-US")}</p></article>`}
