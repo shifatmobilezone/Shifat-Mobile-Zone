@@ -1,6 +1,6 @@
 import { auth, db, configured } from "./firebase.js";
-import { signInWithEmailAndPassword,onAuthStateChanged,signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp,query,orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { signInWithEmailAndPassword,onAuthStateChanged,signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp,query,orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const $=s=>document.querySelector(s), loginBox=$("#login-box"),dash=$("#dashboard");
 if(!configured){$("#login-msg").textContent="প্রথমে firebase-config.js ফাইলে Firebase config বসান।";$("#login").disabled=true}else{
 $("#login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("#email").value,$("#password").value);$("#login-msg").textContent="লগইন সফল"}catch(e){$("#login-msg").textContent="লগইন হয়নি: "+e.message}};
