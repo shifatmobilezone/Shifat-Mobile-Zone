@@ -1,0 +1,11 @@
+import { auth, db, configured } from "./firebase.js";
+import { signInWithEmailAndPassword,onAuthStateChanged,signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { collection,addDoc,getDocs,deleteDoc,doc,serverTimestamp,query,orderBy } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const $=s=>document.querySelector(s), loginBox=$("#login-box"),dash=$("#dashboard");
+if(!configured){$("#login-msg").textContent="প্রথমে firebase-config.js ফাইলে Firebase config বসান।";$("#login").disabled=true}else{
+$("#login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("#email").value,$("#password").value);$("#login-msg").textContent="লগইন সফল"}catch(e){$("#login-msg").textContent="লগইন হয়নি: "+e.message}};
+onAuthStateChanged(auth,u=>{loginBox.hidden=!!u;dash.hidden=!u;if(u)refresh()});$("#logout").onclick=()=>signOut(auth);
+$("#add-product").onclick=async()=>{try{await addDoc(collection(db,"products"),{name:$("#p-name").value.trim(),price:Number($("#p-price").value),description:$("#p-desc").value.trim(),createdAt:serverTimestamp()});$("#admin-msg").textContent="ফোন যোগ হয়েছে";refresh()}catch(e){$("#admin-msg").textContent=e.message}};
+$("#add-offer").onclick=async()=>{try{await addDoc(collection(db,"offers"),{title:$("#o-title").value.trim(),description:$("#o-desc").value.trim(),createdAt:serverTimestamp()});$("#admin-msg").textContent="অফার যোগ হয়েছে";refresh()}catch(e){$("#admin-msg").textContent=e.message}};
+async function refresh(){for(const [name,id] of [["products","admin-products"],["offers","admin-offers"]]){const snap=await getDocs(query(collection(db,name),orderBy("createdAt","desc")));$("#"+id).innerHTML=snap.docs.map(d=>`<p>${name==="products"?d.data().name:d.data().title} <button data-id="${d.id}" data-col="${name}" class="btn secondary">মুছুন</button></p>`).join("")||"কিছু যোগ করা হয়নি"}document.querySelectorAll("[data-id]").forEach(b=>b.onclick=async()=>{if(confirm("মুছে ফেলবেন?")){await deleteDoc(doc(db,b.dataset.col,b.dataset.id));refresh()}})}
+}
