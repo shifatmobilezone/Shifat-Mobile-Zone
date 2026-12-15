@@ -1,2 +1,10 @@
-// Firebase Console থেকে আপনার Web App config এখানে বসান।
-export const firebaseConfig = { apiKey:"YOUR_API_KEY", authDomain:"YOUR_PROJECT.firebaseapp.com", projectId:"YOUR_PROJECT_ID", storageBucket:"YOUR_PROJECT.appspot.com", messagingSenderId:"YOUR_MESSAGING_SENDER_ID", appId:"YOUR_APP_ID" };
+// Firebase Web App configuration
+export const firebaseConfig = {
+  apiKey: "AIzaSyBAaiReVI2nwjw6OzmMEnM140mWnTCfsDU",
+  authDomain: "shifat-mobile-zone.firebaseapp.com",
+  projectId: "shifat-mobile-zone",
+  storageBucket: "shifat-mobile-zone.firebasestorage.app",
+  messagingSenderId: "460586912983",
+  appId: "1:460586912983:web:294416c3054d45c5007492",
+  measurementId: "G-F9R3K2FKXZ"
+};
